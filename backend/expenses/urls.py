@@ -1,6 +1,34 @@
-from django.urls import path
-from . import views
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+
+from .views import (
+    home,
+    CategoryViewSet,
+    TransactionViewSet,
+    BudgetViewSet,
+)
+
+router = DefaultRouter()
+
+router.register(
+    'categories',
+    CategoryViewSet,
+    basename='category'
+)
+
+router.register(
+    'transactions',
+    TransactionViewSet,
+    basename='transaction'
+)
+
+router.register(
+    'budgets',
+    BudgetViewSet,
+    basename='budget'
+)
 
 urlpatterns = [
-    path('', views.home, name='home'),
+    path('', home, name='home'),
+    path('', include(router.urls)),
 ]
