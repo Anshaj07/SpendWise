@@ -5,6 +5,10 @@ import Layout from "./components/Layout";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import Transactions from "./pages/Transactions";
+import Categories from "./pages/Categories";
+import Budgets from "./pages/Budgets";
+import Settings from "./pages/Settings";
 
 export default function App() {
     return (
@@ -17,10 +21,10 @@ export default function App() {
                     <Route element={<ProtectedRoute />}>
                         <Route element={<Layout />}>
                             <Route path="/" element={<Dashboard />} />
-                            <Route path="/transactions" element={<h1>Transactions</h1>} />
-                            <Route path="/categories" element={<h1>Categories</h1>} />
-                            <Route path="/budgets" element={<h1>Budgets</h1>} />
-                            <Route path="/settings" element={<h1>Settings</h1>} />
+                            <Route path="/transactions" element={<Transactions />} />
+                            <Route path="/categories" element={<Categories />} />
+                            <Route path="/budgets" element={<Budgets />} />
+                            <Route path="/settings" element={<Settings />} />
                         </Route>
                     </Route>
 
